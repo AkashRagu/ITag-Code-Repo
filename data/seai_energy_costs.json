@@ -1,0 +1,52 @@
+{
+  "source": "SEAI Quarterly Energy Prices",
+  "last_updated": "Q1 2025",
+  "industrial_electricity_cent_per_kwh": {
+    "Connacht": 21.8,
+    "Munster": 21.2,
+    "Leinster": 22.4,
+    "Ulster": 20.9
+  },
+  "natural_gas_cent_per_kwh": {
+    "Connacht": 8.4,
+    "Munster": 8.1,
+    "Leinster": 8.6,
+    "Ulster": 8.0
+  },
+  "county_region_map": {
+    "Galway": "Connacht",
+    "Mayo": "Connacht",
+    "Sligo": "Connacht",
+    "Leitrim": "Connacht",
+    "Roscommon": "Connacht",
+    "Clare": "Munster",
+    "Limerick": "Munster",
+    "Tipperary": "Munster",
+    "Cork": "Munster",
+    "Kerry": "Munster",
+    "Dublin": "Leinster",
+    "Kildare": "Leinster",
+    "Donegal": "Ulster",
+    "Cavan": "Ulster",
+    "Monaghan": "Ulster"
+  },
+  "grid_connection_risk": {
+    "Galway": "low",
+    "Mayo": "medium",
+    "Sligo": "low",
+    "Roscommon": "medium",
+    "Leitrim": "high",
+    "Clare": "low",
+    "Limerick": "low",
+    "Donegal": "medium"
+  },
+  "renewable_energy_potential": {
+    "Galway": "high",
+    "Mayo": "very_high",
+    "Sligo": "high",
+    "Leitrim": "medium",
+    "Roscommon": "medium",
+    "Clare": "high",
+    "Donegal": "very_high"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "grant_zones": {
+    "Donegal": {
+      "tier": 1,
+      "regional_aid_rate_pct": 55,
+      "designation": "Assisted Area - Tier 1",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": true,
+      "notes": "BMW Region, highest grant support"
+    },
+    "Mayo": {
+      "tier": 1,
+      "regional_aid_rate_pct": 55,
+      "designation": "Assisted Area - Tier 1",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": true,
+      "notes": "BMW Region"
+    },
+    "Leitrim": {
+      "tier": 1,
+      "regional_aid_rate_pct": 55,
+      "designation": "Assisted Area - Tier 1",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": false,
+      "notes": "BMW Region, limited IDA stock"
+    },
+    "Roscommon": {
+      "tier": 1,
+      "regional_aid_rate_pct": 55,
+      "designation": "Assisted Area - Tier 1",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": false,
+      "notes": "BMW Region"
+    },
+    "Sligo": {
+      "tier": 1,
+      "regional_aid_rate_pct": 55,
+      "designation": "Assisted Area - Tier 1",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": true,
+      "notes": "BMW Region, Finisklin Business Park"
+    },
+    "Galway": {
+      "tier": 2,
+      "regional_aid_rate_pct": 45,
+      "designation": "Assisted Area - Tier 2",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": true,
+      "notes": "Dangan Business Park; strong FDI track record"
+    },
+    "Clare": {
+      "tier": 2,
+      "regional_aid_rate_pct": 45,
+      "designation": "Assisted Area - Tier 2",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": true,
+      "notes": "Shannon Free Zone proximity"
+    },
+    "Limerick": {
+      "tier": 2,
+      "regional_aid_rate_pct": 45,
+      "designation": "Assisted Area - Tier 2",
+      "enterprise_ireland_support": true,
+      "ida_advance_factory": true,
+      "notes": "National Technology Park, Foynes port access"
+    }
+  },
+  "key_industrial_parks": [
+    {"name": "Finisklin Business Park", "county": "Sligo", "available_acres": 22, "zoning": "industrial"},
+    {"name": "Dangan Business Park", "county": "Galway", "available_acres": 14, "zoning": "industrial"},
+    {"name": "Castlebar Business Park", "county": "Mayo", "available_acres": 18, "zoning": "industrial"},
+    {"name": "Athlone Business & Technology Park", "county": "Roscommon", "available_acres": 30, "zoning": "industrial"},
+    {"name": "Letterkenny Business Park", "county": "Donegal", "available_acres": 25, "zoning": "industrial"},
+    {"name": "Shannon Free Zone", "county": "Clare", "available_acres": 45, "zoning": "industrial"},
+    {"name": "Knock Business Park", "county": "Mayo", "available_acres": 12, "zoning": "industrial"},
+    {"name": "Carraroe Industrial Estate", "county": "Galway", "available_acres": 8, "zoning": "industrial"}
+  ]
+}

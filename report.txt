@@ -1,0 +1,55 @@
+======================================================================
+IRELAND MANUFACTURING SITE SELECTION REPORT
+Type: pharma  |  Land: 15.0 acres  |  Staff: 300  |  Logistics: medium
+======================================================================
+
+EXECUTIVE SUMMARY
+Of the 26 counties screened, only five returned IDA-managed industrial sites meeting the 15-acre threshold. Clare's Shannon Free Zone ranks first (composite 82) owing to its outstanding logistics (88/100 — 4 km to M18, 28 km to Foynes deep-water port), the largest available plot at 45 acres, best energy score (94 — 21.2 c/kWh, low grid risk), and access to a combined Clare–Limerick manufacturing labour catchment exceeding 27,000 workers, despite a slightly lower Tier 2 aid rate of 45% and higher EPA complexity near the Shannon Estuary SAC. Donegal's Letterkenny Business Park ranks second (composite 80), offering the maximum 55% Tier 1 grant rate, the cheapest electricity in Ireland at 20.9 c/kWh, the lowest wages (€36,800), and 25 acres of IDA land, but its weak logistics (no motorway, no rail, 52 km to a small port) present a material supply-chain risk for pharma API imports and finished-goods export. Sligo's Finisklin Business Park takes third place (composite 79) with a strong incentive package (55%, Tier 1), decent logistics (score 61), and moderate EPA complexity, but its limited manufacturing pool of 4,590 workers in a county of just 34,000 total workforce raises recruitment sustainability concerns for a 300-person pharma operation. For all three sites, early engagement with the EPA on Appropriate Assessment and with ESB Networks on grid capacity is strongly recommended given the clean-room and reliable-power requirements.
+
+
+Rank   County        Composite   Land  Incentv  Labour  Logstcs   EPA  Energy
+------------------------------------------------------------------------
+  #1    Clare              88.5    100       77     100       88    58      94
+  #2    Sligo              87.5    100       93     100       61    74      87
+  #3    Donegal            84.2    100       93     100       45    70      92
+  #4    Roscommon          83.4    100       88     100       44    84      72
+  #5    Mayo               80.1     84       93     100       52    60      82
+
+🥇 #1: Clare  (Score: 88.5/100)
+  Site:           Shannon Free Zone (45 acres available)
+  IDA grant:      Tier 2  —  45% Regional Aid
+  Labour pool:    9,180 manufacturing workers
+  Unemployment:   5.1%  |  Avg wage: €41,200/yr
+  Port:           Foynes Port (28 km)
+  Motorway:       M18 (Shannon) (4 km)
+  EPA complexity: Medium  |  Est. 12 months
+  Electricity:    21.2 c/kWh  |  Grid risk: low
+  Strengths:      Largest available site at 45 acres — 3× the 15-acre requirement, allowing phased expansion; Best-in-class logistics: 4 km to M18 motorway, 28 km to Foynes deep-water port (3.2 Mt/yr), 22 km to Limerick rail freight terminal (score 88/100); Lowest electricity cost among shortlist at 21.2 c/kWh with low grid-connection risk and high renewable potential (energy score 94); Manufacturing pool of 9,180 workers; draws on adjacent Limerick labour market (18,480 manufacturing pool) for combined catchment >27,000; Shannon Free Zone has a proven pharma/biopharma cluster heritage and IDA advance factory availability; Tier 2 Assisted Area — 45% regional aid rate with Enterprise Ireland support
+  Risks:          EPA permit complexity score of 42 (Medium) due to proximity to Burren SAC and Shannon Estuary SAC — estimated 12-month permit timeline; 22 existing IPPC/IED licences in county indicate moderately congested EPA pipeline; Average industrial wage of €41,200 is the highest among the five shortlisted counties; Tier 2 aid rate (45%) is 10 pp below Tier 1 counties like Sligo and Donegal
+  Next steps:     Engage IDA Ireland Shannon office to confirm specific plot availability within the 45-acre allocation and clean-room-ready utility specs; Commission pre-application EPA consultation to scope Appropriate Assessment requirements re Shannon Estuary SAC; Negotiate CPPA (Corporate Power Purchase Agreement) to lock in competitive renewable electricity rates given high wind potential; Conduct water-quality sampling: Shannon region public supply is high-quality but site-specific WFI (Water for Injection) feasibility must be verified
+
+🥈 #2: Sligo  (Score: 87.5/100)
+  Site:           Finisklin Business Park (22 acres available)
+  IDA grant:      Tier 1  —  55% Regional Aid
+  Labour pool:    4,590 manufacturing workers
+  Unemployment:   5.9%  |  Avg wage: €37,800/yr
+  Port:           Sligo Harbour (3 km)
+  Motorway:       N4/N17 (Collooney) (8 km)
+  EPA complexity: Medium  |  Est. 12 months
+  Electricity:    21.8 c/kWh  |  Grid risk: low
+  Strengths:      Tier 1 Assisted Area with maximum 55% regional aid rate plus IDA advance factory availability; Moderate logistics score (61) — 8 km to N4/N17 junction, 2 km to Sligo rail terminal, 3 km to Sligo Harbour; Lower EPA complexity than Clare (score 26 vs. 42), with 12-month estimated permit timeline; Low grid-connection risk with high renewable energy potential; energy score 87 at 21.8 c/kWh; 22 acres available — 47% above the 15-acre minimum, allowing some expansion; Competitive wages at €37,800 average industrial — €3,400/yr below Clare
+  Risks:          Smallest manufacturing workforce pool of the top 3: only 4,590 workers (surplus of 4,290 above the 300 needed) — recruitment of specialised pharma talent may require regional draw or relocation packages; Sligo Harbour is a small coastal port (0.05 Mt/yr) — unsuitable for bulk API imports; Foynes or Dublin Port would be required; Proximity to Lough Gill SAC and Benbulben SAC may trigger Appropriate Assessment during EPA licensing; Total workforce of only 34,000 in county — scaling beyond 300 staff could become constrained
+  Next steps:     Partner with ATU Sligo (pharma & science programmes) for workforce pipeline development and upskilling programmes; Validate clean-room-grade water supply: engage Irish Water on Sligo Regional Water Supply capacity and quality; Conduct Appropriate Assessment screening with EPA given Lough Gill and Benbulben SAC proximity before committing; Negotiate with IDA on advance factory fit-out and potential training grant to offset the smaller local talent pool
+
+🥉 #3: Donegal  (Score: 84.2/100)
+  Site:           Letterkenny Business Park (25 acres available)
+  IDA grant:      Tier 1  —  55% Regional Aid
+  Labour pool:    9,282 manufacturing workers
+  Unemployment:   7.4%  |  Avg wage: €36,800/yr
+  Port:           Killybegs Port (52 km)
+  Motorway:       N14 (Letterkenny bypass) (0 km)
+  EPA complexity: Medium  |  Est. 12 months
+  Electricity:    20.9 c/kWh  |  Grid risk: medium
+  Strengths:      Highest IDA grant rate available: Tier 1 at 55% regional aid — significant for pharma capex typically in the €100 M+ range; IDA advance factory available on site, potentially accelerating time-to-operation; Largest manufacturing workforce pool among Tier 1 counties: 9,282 workers with 7.4% unemployment providing recruitment depth; Lowest average industrial wage at €36,800 — €4,400/yr below Clare, translating to ~€1.32 M annual savings for 300 FTEs; Cheapest industrial electricity nationwide at 20.9 c/kWh; very high renewable energy potential (energy score 92); 25 acres available — comfortable 67% headroom above the 15-acre requirement
+  Risks:          Weakest logistics score (45/100): no motorway access, 52 km to Killybegs port (small-volume cargo), and no active rail freight; All import/export would rely on road haulage via N14/N13 to Dublin Port (~270 km) or Belfast (~180 km) — adds supply-chain cost and transit time; Medium EPA complexity (score 30) with Glenveagh NP and Blue Stack Mountains SAC in proximity — 12-month estimated permit timeline; Medium grid-connection risk flagged by SEAI; reinforcement works may be needed for clean-room-grade reliable power
+  Next steps:     Model total logistics cost (road freight to Dublin/Belfast ports) vs. Clare/Sligo to confirm the wage + grant savings offset transport costs; Engage ESB Networks early on grid-connection assessment — pharma clean-room loads (typically 2–5 MW) require firm capacity confirmation; Explore IDA 'property solution' for bespoke advance build to pharma clean-room specification; Consult TII on N14/A5 upgrade timeline which could materially improve road logistics within 3–5 years
