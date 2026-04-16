@@ -25,9 +25,10 @@ def generate_report(result: dict, export_txt: str | None = None) -> None:
     Print a formatted report to the terminal.
     Optionally write plain text to `export_txt` path.
     """
-    reqs  = result["requirements"]
-    recs  = result["scored_recommendations"]
-    synth = result.get("claude_synthesis", {})
+    reqs    = result["requirements"]
+    recs    = result["scored_recommendations"]
+    synth   = result.get("claude_synthesis", {})
+    weights = result.get("scoring_weights", {})
 
     lines: list[str] = []
 
@@ -51,6 +52,32 @@ def generate_report(result: dict, export_txt: str | None = None) -> None:
                  f"Staff: {reqs['workforce_size']:,}  |  "
                  f"Logistics: {reqs['logistics_intensity']}")
     lines.append("=" * 70)
+
+    # ── Scoring Weights ──────────────────────────────────────────────────────
+    if weights:
+        weight_table = Table(title="Scoring Weights Applied", box=box.SIMPLE)
+        weight_table.add_column("Factor", style="cyan")
+        weight_table.add_column("Weight", style="bold yellow", justify="right")
+
+        factors = [
+            ("Land Availability", "land"),
+            ("IDA Incentives", "incentive"),
+            ("Labour Market", "labour"),
+            ("Logistics", "logistics"),
+            ("EPA Complexity", "epa"),
+            ("Energy Costs", "energy"),
+        ]
+
+        weight_lines = ["\nSCORING WEIGHTS (Parsed from your query)"]
+
+        for label, key in factors:
+            w = weights.get(key, 0)
+            pct = f"{w*100:.0f}%"
+            weight_table.add_row(label, pct)
+            weight_lines.append(f"  {label:<20} {pct:>6}")
+
+        console.print(weight_table)
+        lines.extend(weight_lines)
 
     # ── Executive Summary ────────────────────────────────────────────────────
     summary = synth.get("summary", "")

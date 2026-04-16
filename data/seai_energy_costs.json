@@ -1,4 +1,23 @@
 {
+  "_metadata": {
+    "source": "SEAI (Sustainable Energy Authority of Ireland)",
+    "url": "https://www.seai.ie/data-and-insights/seai-research/energy-data-portal/",
+    "last_updated": "Q1 2025",
+    "data_collection_date": "2025-04-16",
+    "next_update_available": "Q2 2025 (late May 2025)",
+    "data_type": "REAL - Official government energy statistics",
+    "freshness": "🔴 STALE - 6+ months old as of April 2026. Use with caution for investment decisions.",
+    "notes": [
+      "Quarterly updates published by SEAI (approximately last week of each quarter)",
+      "Regional aggregates only - per-county data requires direct supplier quotes",
+      "Gas prices are more volatile than electricity; this snapshot may be significantly different",
+      "Grid connection lead times and costs not included (contact ESB Networks)",
+      "Renewable energy potential is qualitative; actual capacity/curtailment varies",
+      "Does not include transmission losses (~8-10%) or network charges",
+      "Long-term PPAs (power purchase agreements) can significantly reduce costs"
+    ],
+    "action_required": "UPDATE Q4 2025 data when SEAI publishes end-of-year report"
+  },
   "source": "SEAI Quarterly Energy Prices",
   "last_updated": "Q1 2025",
   "industrial_electricity_cent_per_kwh": {

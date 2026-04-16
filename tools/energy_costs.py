@@ -1,12 +1,34 @@
 """
-Tool 6 — Energy Cost Comparison
+Tool 6 — Energy Cost Comparison (Real but outdated)
 
-Source: SEAI (Sustainable Energy Authority of Ireland)
+SOURCE: SEAI (Sustainable Energy Authority of Ireland)
   - Quarterly energy price data (cached in data/seai_energy_costs.json)
-  - SEAI has no public REST API; data is published as quarterly Excel files
-  - Grid connection risk supplemented by ESBN county-level data
+  - Published as quarterly Excel files: https://www.seai.ie/data-and-insights/seai-research/
+  - SEAI has no public REST API; manual ingestion required
 
-Returns electricity cost, gas cost, grid risk, and renewable potential per county.
+DATA TYPE: Real (but stale)
+
+FRESHNESS: Q1 2025 (⚠️6+ months old; quarterly updates available)
+
+LAST UPDATED: April 2026 data file
+
+NEXT UPDATE NEEDED: Q4 2025 data release (usually late Nov/early Dec)
+
+⚠️  LIMITATIONS:
+  - Regional aggregates only (not per-county breakdown)
+  - Does not include grid connection costs or lead times
+  - Renewable energy % mix not detailed
+  - Gas prices more volatile than electricity (stale data risky)
+  - Long-term PPAs (power purchase agreements) not captured
+  - Transmission losses and network costs not included
+
+TO IMPROVE:
+  1. Set up quarterly scraper for SEAI price updates
+  2. Add per-county breakdown (request from energy suppliers)
+  3. Track grid connection timelines with ESB Networks
+  4. Include renewable energy capacity and curtailment risk
+
+Returns: electricity cost, gas cost, grid risk, renewable potential per county.
 """
 
 from __future__ import annotations

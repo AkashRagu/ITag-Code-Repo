@@ -22,7 +22,9 @@ An AI-powered agent that helps identify the best Irish counties and industrial s
 
 ## Scoring weights
 
-| Factor | Weight |
+Weights are now **dynamically parsed** from your query based on what you emphasize. Default weights (used if factors aren't emphasized):
+
+| Factor | Default Weight |
 | --- | --- |
 | Land availability | 25% |
 | IDA incentives | 20% |
@@ -30,6 +32,12 @@ An AI-powered agent that helps identify the best Irish counties and industrial s
 | Logistics | 20% |
 | EPA complexity | 10% |
 | Energy costs | 5% |
+
+**Dynamic weighting examples:**
+
+- Query mentions "cheap land is critical" → Land weight increases
+- Query emphasizes "excellent logistics are essential" → Logistics weight increases
+- All weights auto-normalize to sum to 100%
 
 ## Installation
 
@@ -78,6 +86,42 @@ The agent returns the top 5 ranked sites with:
 - Recommended next steps
 
 Results are printed to the terminal and optionally exported to a `.txt` report.
+
+## Data Quality & Limitations
+
+⚠️ **Important:** This tool uses a **mix of real and mock data**. Use for research and prototyping only. **Do not rely on for actual investment decisions** without validation.
+
+### Data Freshness
+
+| Data Source | Freshness | Status | Notes |
+| --- | --- | --- | --- |
+| Industrial Land | Live | ✅ Real | Tailte Éireann API updated continuously |
+| IDA Incentives | 2024 | ⚠️ Stale | Grant rates updated annually; verify Q1 2025 rates |
+| Labour Market | 2023 | 🔴 Mock | Synthetic generation; CSO data recommended |
+| **Logistics** | **Real-time** | **✅ Real** | **Google Maps Distance Matrix API** |
+| EPA Permits | Static | 🔴 Mock | Estimated complexity; real timelines vary 6-18 months |
+| Energy Costs | Q1 2025 | ⚠️ Stale | 6+ months old; volatile market; update recommended |
+
+### Before Using for Real Projects
+
+1. **Verify IDA grant rates** — Confirm 2025 rates with IDA Ireland directly
+2. **Cross-check labour data** — Use CSO StatBank for actual county workforce numbers
+3. **Validate logistics** — Confirm port access and motorway proximity with local contacts
+4. **Get EPA timelines** — Call EPA or hire permit consultant for realistic timelines
+5. **Request energy quotes** — Get supplier quotes; SEAI regional data is approximate
+6. **Site visit required** — Physical inspection trumps any scoring algorithm
+
+### Production Roadmap
+
+See [DATA_SOURCES.md](DATA_SOURCES.md) for detailed data source documentation and a roadmap to integrate real-time data sources.
+
+### Key Limitations
+
+- **Labour market** — Synthetic estimates; needs CSO labour force survey integration
+- **EPA permits** — Estimated timelines (not data-driven); actual permits vary 6-18 months
+- **Logistics** — Rule-based scoring; ignores congestion, tolls, and seasonal factors
+- **Energy costs** — Q1 2025 regional averages; per-county pricing requires supplier quotes
+- **Industrial land** — Only covers Tailte Éireann listed properties; private land excluded
 
 ## Project structure
 

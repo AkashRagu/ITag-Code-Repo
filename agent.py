@@ -22,7 +22,7 @@ from typing import Any
 import anthropic
 from dotenv import load_dotenv
 
-from tools.constraint_parser import parse_constraints, SiteRequirements
+from tools.constraint_parser import parse_constraints, parse_scoring_weights, SiteRequirements, ScoringWeights
 from tools.industrial_land import fetch_industrial_land
 from tools.ida_incentives import fetch_ida_incentives
 from tools.labour_market import fetch_labour_market
@@ -238,12 +238,14 @@ def run_agent(user_input: str, verbose: bool = True) -> dict:
     """
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
-    # Step 1: Parse constraints
+    # Step 1: Parse constraints and scoring weights
     if verbose:
-        print("\n[1/3] Parsing site requirements...")
+        print("\n[1/4] Parsing site requirements and scoring weights...")
     requirements: SiteRequirements = parse_constraints(user_input, client)
+    scoring_weights: ScoringWeights = parse_scoring_weights(user_input, client)
     if verbose:
-        print(f"      → {requirements.model_dump_json(indent=2)}")
+        print(f"      Requirements: {requirements.model_dump_json(indent=2)}")
+        print(f"      Weights: {scoring_weights.model_dump_json(indent=2)}")
 
     # Step 2: Build initial message for the orchestrator
     requirements_summary = (
@@ -263,7 +265,7 @@ def run_agent(user_input: str, verbose: bool = True) -> dict:
     ]
 
     if verbose:
-        print("\n[2/3] Running agentic data-gathering loop...")
+        print("\n[2/4] Running agentic data-gathering loop...")
 
     all_tool_results: dict[str, Any] = {}
 
@@ -310,7 +312,7 @@ def run_agent(user_input: str, verbose: bool = True) -> dict:
         messages.append({"role": "user", "content": tool_results})
 
     if verbose:
-        print("\n[3/3] Synthesising recommendations...")
+        print("\n[3/4] Synthesising recommendations...")
 
     # Extract the final JSON from the last assistant text block
     final_text = ""
@@ -331,11 +333,14 @@ def run_agent(user_input: str, verbose: bool = True) -> dict:
         # Fall back: pass raw text to report generator
         claude_output = {"raw_text": final_text}
 
-    # Step 4: Run scoring engine with raw tool data + Claude's synthesis
-    scored = score_sites(requirements, all_tool_results, claude_output)
+    # Step 4: Run scoring engine with raw tool data + Claude's synthesis + dynamic weights
+    if verbose:
+        print("\n[4/4] Scoring sites with dynamic weights...")
+    scored = score_sites(requirements, all_tool_results, claude_output, weights=scoring_weights.to_dict())
 
     return {
         "requirements": requirements.model_dump(),
+        "scoring_weights": scoring_weights.model_dump(),
         "tool_data": all_tool_results,
         "scored_recommendations": scored,
         "claude_synthesis": claude_output,

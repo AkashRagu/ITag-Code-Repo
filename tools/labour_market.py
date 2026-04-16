@@ -1,15 +1,20 @@
 """
-Tool 3 — Labour Market Data (CSO PxStat API)
+Tool 3 — Labour Market Data (CSO PxStat API with fallback)
 
-Source: CSO Ireland — https://data.cso.ie
-API: https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/
-No authentication required. CC BY 4.0.
+SOURCE: Live API
+  CSO Ireland PxStat — https://data.cso.ie
+  API: https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/
+  Dataset: QLF09 (Labour Force Survey, county-level employment)
+  License: CC BY 4.0 (public domain)
 
-Datasets used:
-  QLF09 — Labour Force Survey (county-level employment)
-  QNQ06 — Quarterly National Household Survey (regional)
+FRESHNESS: Live (quarterly updates from CSO)
 
-Returns workforce pool size, unemployment rate, and manufacturing worker estimates.
+FALLBACK: Static 2023 data if API unavailable
+
+⚠️  NOTE: Manufacturing workforce estimates are synthetic (not from CSO).
+     Based on Census of Industrial Production percentages, needs validation.
+
+Returns: workforce pool size, unemployment rate, avg wage, and manufacturing worker estimates.
 """
 
 from __future__ import annotations

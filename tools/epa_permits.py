@@ -1,14 +1,31 @@
 """
-Tool 5 — EPA Environmental Permit Complexity
+Tool 5 — EPA Environmental Permit Complexity (Mixed real/synthetic)
 
-Source: EPA LEAP (Licence and Enforcement Access Portal)
-API: https://data.epa.ie/leap/swagger
-Public REST API, no auth required. CC BY 4.0.
+SOURCES:
+  - EPA LEAP (Licence and Enforcement Access Portal)
+    API: https://data.epa.ie/api/v1/licences
+    Public REST API, no auth. CC BY 4.0.
+  - EPA GIS data (Natura 2000 zones): https://gis.epa.ie
+  - Natura 2000 sites: Hardcoded static list (see _SENSITIVE_ZONES)
 
-Assesses permit complexity for heavy manufacturing in each county based on:
-  - Number of existing IPPC/IED licences (congestion signal)
-  - Presence of Natura 2000 / SAC sensitive zones nearby
-  - EPA average processing time
+DATA TYPE: Mixed
+  ✅ Sensitive zones: Real (from EPA GIS)
+  ✅ Existing licences: Live (if API available)
+  🔴 Permit complexity score: Synthetic (rule-based estimation)
+  🔴 Processing time estimates: Industry assumptions (not validated)
+
+FRESHNESS:
+  - Natura 2000 zones: Static (rarely change)
+  - Licence data: Live if EPA API available
+  - Complexity scoring: Not validated against real timelines
+
+⚠️  LIMITATIONS:
+  - No actual EPA permit decision history (need to scrape decisions)
+  - Complexity rules are heuristic, not data-driven
+  - Processing times are rough estimates (8-12 months assumed)
+  - Sector-specific rules not implemented (pharma vs. food differ)
+
+TO IMPROVE: Scrape EPA decisions database for real permit timelines.
 """
 
 from __future__ import annotations

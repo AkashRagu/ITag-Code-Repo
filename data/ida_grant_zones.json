@@ -1,4 +1,18 @@
 {
+  "_metadata": {
+    "source": "IDA Ireland Official Grant Zone Designation",
+    "url": "https://www.idaireland.com/locate-in-ireland/do-business-here/grants-and-supports",
+    "last_updated": "2024",
+    "next_review": "Q1 2025 (EU grant rate annual review)",
+    "data_type": "REAL - Official government data",
+    "freshness": "⚠️  Potentially stale - verify rates before investment decision",
+    "notes": [
+      "Grant rates are set by the European Commission's State Aid framework",
+      "Changes typically occur annually in Q1 following EU reviews",
+      "Advance factory availability changes as facilities are occupied",
+      "Sector-specific supports not captured in this data (e.g., green energy premiums)"
+    ]
+  },
   "grant_zones": {
     "Donegal": {
       "tier": 1,

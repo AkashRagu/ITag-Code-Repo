@@ -57,6 +57,60 @@ class SiteRequirements(BaseModel):
     )
 
 
+class ScoringWeights(BaseModel):
+    """Dynamic scoring weights based on user priorities."""
+
+    land: float = Field(
+        default=0.25,
+        description="Weight for land availability (0.0-1.0)"
+    )
+    incentive: float = Field(
+        default=0.20,
+        description="Weight for IDA incentives (0.0-1.0)"
+    )
+    labour: float = Field(
+        default=0.20,
+        description="Weight for labour market (0.0-1.0)"
+    )
+    logistics: float = Field(
+        default=0.20,
+        description="Weight for logistics infrastructure (0.0-1.0)"
+    )
+    epa: float = Field(
+        default=0.10,
+        description="Weight for EPA/environmental complexity (0.0-1.0)"
+    )
+    energy: float = Field(
+        default=0.05,
+        description="Weight for energy costs (0.0-1.0)"
+    )
+
+    def normalize(self) -> "ScoringWeights":
+        """Normalize weights to sum to 1.0."""
+        total = self.land + self.incentive + self.labour + self.logistics + self.epa + self.energy
+        if total == 0:
+            return ScoringWeights()
+        return ScoringWeights(
+            land=self.land / total,
+            incentive=self.incentive / total,
+            labour=self.labour / total,
+            logistics=self.logistics / total,
+            epa=self.epa / total,
+            energy=self.energy / total,
+        )
+
+    def to_dict(self) -> dict[str, float]:
+        """Convert to dictionary for use in scoring engine."""
+        return {
+            "land": self.land,
+            "incentive": self.incentive,
+            "labour": self.labour,
+            "logistics": self.logistics,
+            "epa": self.epa,
+            "energy": self.energy,
+        }
+
+
 def parse_constraints(user_input: str, client: anthropic.Anthropic) -> SiteRequirements:
     """
     Extract structured SiteRequirements from free-text user input using Claude.
@@ -79,3 +133,33 @@ def parse_constraints(user_input: str, client: anthropic.Anthropic) -> SiteRequi
         output_format=SiteRequirements,
     )
     return response.parsed_output
+
+
+def parse_scoring_weights(user_input: str, client: anthropic.Anthropic) -> ScoringWeights:
+    """
+    Extract scoring weight preferences from user input using Claude.
+    Identifies which factors the user emphasizes (land, labour, logistics, etc.)
+    and adjusts weights accordingly. Returns normalized weights that sum to 1.0.
+    """
+    response = client.messages.parse(
+        model="claude-opus-4-6",
+        max_tokens=512,
+        thinking={"type": "adaptive"},
+        system=(
+            "You are a site selection scoring expert. Analyze the user's request to identify "
+            "which factors they prioritize. Extract relative importance weights for:\n"
+            "- land: availability and size of industrial sites\n"
+            "- incentive: IDA grants and government support\n"
+            "- labour: workforce size and skills\n"
+            "- logistics: transport infrastructure (ports, motorways, rail)\n"
+            "- epa: environmental permitting complexity\n"
+            "- energy: electricity and gas costs\n\n"
+            "If the user emphasizes a factor, increase its weight (default 0.20). "
+            "If they downplay it, decrease it. Other factors stay near default. "
+            "Return normalized weights that reflect relative importance."
+        ),
+        messages=[{"role": "user", "content": user_input}],
+        output_format=ScoringWeights,
+    )
+    weights = response.parsed_output
+    return weights.normalize()

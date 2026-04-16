@@ -1,11 +1,42 @@
 """
-Tool 1 — Industrial Land Availability
+Tool 1 — Industrial Land Availability (Mixed real/static)
 
-Sources (in order of preference):
-  1. IDA Ireland key industrial parks  (static JSON — no public API)
-  2. Tailte Éireann valuation API      (live, free, no auth)
+SOURCES (in order of preference):
+  1. Tailte Éireann API (Live)
+     - URL: https://www.valoff.ie/api/Property/GetProperties
+     - Data: Property listings database (continuously updated)
+     - License: Open data
+  2. IDA Ireland key industrial parks (Static fallback)
+     - Source: data/ida_grant_zones.json (manually curated)
+     - Data: Major IDA-managed industrial parks
 
-Returns candidate sites with name, county, available acres, and zoning.
+DATA TYPE: Mixed
+  ✅ Tailte Éireann: Live real property data
+  ⚠️  IDA parks: Static (2024, needs annual verification)
+
+FRESHNESS:
+  - Tailte Éireann: Continuous updates
+  - IDA parks: Last updated 2024 (annual review needed)
+
+FALLBACK BEHAVIOR:
+  - If Tailte API times out or returns no results
+  - Falls back to IDA static data
+  - No caching; each request hits live API (performance concern)
+
+⚠️  LIMITATIONS:
+  - Tailte Éireann only covers properties listed on their portal
+  - Not all zoned land is listed (private holdings excluded)
+  - API can be slow or occasionally unavailable
+  - "Available" doesn't indicate site readiness (environmental, title issues)
+  - Does not integrate Councils' forward planning databases
+
+TO IMPROVE:
+  1. Cache Tailte API results with 24-hour TTL
+  2. Add IDA's own property database (request direct data)
+  3. Integrate Council planning portals for zoned land
+  4. Add availability verification (environmental surveys, title status)
+
+Returns: candidate sites with name, county, available acres, and zoning.
 """
 
 from __future__ import annotations

@@ -90,11 +90,21 @@ def score_sites(
     requirements: SiteRequirements,
     tool_data: dict,
     claude_output: dict,
+    weights: dict[str, float] | None = None,
 ) -> list[dict]:
     """
     Score each county and return a ranked list of recommendations.
     Merges programmatic scoring with Claude's qualitative synthesis.
+
+    Args:
+        requirements: Parsed site requirements
+        tool_data: Raw data from all tools
+        claude_output: Claude's synthesis and qualitative analysis
+        weights: Optional dynamic weights dict. If None, uses default WEIGHTS.
     """
+    if weights is None:
+        weights = WEIGHTS
+
     counties = requirements.counties_of_interest
     scored: list[dict] = []
 
@@ -107,12 +117,12 @@ def score_sites(
         energy    = _energy_score_for(county, tool_data)
 
         composite = (
-            land      * WEIGHTS["land"]
-            + incentive * WEIGHTS["incentive"]
-            + labour    * WEIGHTS["labour"]
-            + logistics * WEIGHTS["logistics"]
-            + epa       * WEIGHTS["epa"]
-            + energy    * WEIGHTS["energy"]
+            land      * weights["land"]
+            + incentive * weights["incentive"]
+            + labour    * weights["labour"]
+            + logistics * weights["logistics"]
+            + epa       * weights["epa"]
+            + energy    * weights["energy"]
         )
 
         # Find best matching site name for this county
